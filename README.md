@@ -2,7 +2,7 @@
 
 Age of Wonders 4의 [AoW4 Database](https://minionsart.github.io/aow4db/)(MinionsArt) 빌드 공유 목록에 올라온 공개 빌드를 한글로 풀어서, 플레이 축·전투 형태·최종 유닛·보유 DLC 등으로 골라 볼 수 있게 정리한 검색 페이지입니다.
 
-- 페이지: https://sim51877032-cloud.github.io/aow4-catalog/
+- 페이지: https://aow4krj.github.io/aow4-catalog/
 - 카드의 "빌더에서 열기"를 누르면 AoW4 Database 빌더에서 해당 빌드가 열립니다.
 
 ## 기준과 한계
