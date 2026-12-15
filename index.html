@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AoW4 공개 빌드 카탈로그</title>
+<meta name="claude:search" content="Age of Wonders 4 공개 빌드 목록을 한글로 해독해 모은 카탈로그. 플레이스타일 태그, 주력 병종, 보유 DLC, 일관성 점수, 형태, 문화, 지도자, 친화, 마법서로 걸러 보고 빌드마다 마법서 순서와 최종 친화를 확인한다. 어두운 바탕에 여섯 친화 색으로 마법서 경로를 칩으로 보여 주는 검색형 목록이다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&family=IBM+Plex+Sans+KR:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f3f1ec,#15161b);--panel:light-dark(#fff,#1e2027);--ink:light-dark(#1a1b20,#ecebe6);--mute:light-dark(#5d5f68,#a3a4ad);--line:light-dark(#dcd9d1,#30323b);--acc:#d8442f;
+--영체:#3a9bd9;--혼돈:#d8442f;--마테리움:#c07a2c;--자연:#4d9a3c;--질서:#c9a227;--그림자:#8a5cc4}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans KR",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font:700 clamp(32px,5vw,50px)/1.05 "Gowun Batang",serif;margin:0 0 10px}
+h2{font:700 24px/1.2 "Gowun Batang",serif;margin:0 0 12px}
+.lede{color:var(--mute);max-width:68ch;margin:0 0 22px}
+.hero{background:#15161b;color:#ecebe6}
+.hero .lede{color:#b9bac2}
+.dist{display:grid;gap:8px}
+.row{display:grid;grid-template-columns:5.5em minmax(0,1fr) 4.5em;gap:10px;align-items:center;font-size:15px}
+.bar{height:22px;border-radius:3px}
+.num{text-align:right;font-variant-numeric:tabular-nums;color:#b9bac2}
+.stats{display:flex;flex-wrap:wrap;gap:28px;margin-top:22px}
+.stats b{display:block;font:700 30px/1.1 "Gowun Batang",serif}
+.stats span{color:#b9bac2;font-size:14px}
+form{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px;margin-bottom:12px}
+label{font-size:13px;color:var(--mute);display:grid;gap:4px}
+input,select{font:16px "IBM Plex Sans KR",sans-serif;min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink)}
+input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.checks{display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin:4px 0 16px}
+.checks label{display:flex;flex-direction:row;align-items:center;gap:8px;font-size:15px;color:var(--ink);min-height:44px}
+.checks input{min-height:0;width:20px;height:20px}
+.count{color:var(--mute);font-size:15px;margin:0 0 12px}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:16px;display:grid;gap:10px;align-content:start}
+.top{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.top h3{margin:0;font-size:17px;line-height:1.3;overflow-wrap:anywhere}
+.views{color:var(--mute);font-size:13px;white-space:nowrap}
+.meta{font-size:14px;color:var(--mute)}
+.meta b{color:var(--ink);font-weight:600}
+.tomes{display:flex;flex-wrap:wrap;gap:5px;counter-reset:t}
+.tome{font-size:13px;padding:3px 7px;border-radius:4px;color:#fff;background:#666;line-height:1.3}
+.tome i{font-style:normal;opacity:.8;margin-right:3px}
+.aff{display:flex;height:10px;border-radius:3px;overflow:hidden;background:var(--line)}
+.afl{font-size:13px;color:var(--mute)}
+.tr{font-size:13px;color:var(--mute)}
+.note{font-size:13px;color:var(--mute);border-left:3px solid var(--line);padding-left:8px;max-height:5.6em;overflow:hidden}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.acts a,.acts button,.pager button{font:600 14px "IBM Plex Sans KR",sans-serif;min-height:40px;padding:8px 12px;border-radius:6px;border:1px solid var(--line);background:transparent;color:var(--ink);text-decoration:none;cursor:pointer;display:inline-flex;align-items:center}
+.acts a{background:var(--acc);border-color:var(--acc);color:#fff}
+.pager{display:flex;gap:10px;justify-content:center;align-items:center;margin:20px 0}
+.pager button{min-height:44px}
+.pager button:disabled{opacity:.4;cursor:default}
+.foot{font-size:13px;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:5px}
+.chip{font-size:13px;padding:2px 8px;border-radius:12px;background:light-dark(#ecebe6,#2a2c34);color:var(--ink)}
+.chip.main{background:var(--acc);color:#fff}
+.intro{margin:2px 0 6px;font-size:15px;line-height:1.5}.intro .k{font-weight:700;color:var(--acc);margin-right:6px}.intro .u{display:block;font-size:13px;color:light-dark(#555,#aaa)}.intro .e{font-size:12px;padding:1px 6px;border-radius:10px;border:1px solid light-dark(#ccc,#444);margin-right:6px;white-space:nowrap}
+.score{display:grid;grid-template-columns:auto minmax(0,1fr) 2.2em;gap:4px 8px;align-items:center;font-size:13px;color:var(--mute)}
+.score div{height:6px;border-radius:3px;background:var(--line);overflow:hidden}.score div span{display:block;height:100%;background:var(--ink)}
+.sbig{font:700 22px/1 "Gowun Batang",serif;color:var(--ink)}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.presets button,.grp button{font:600 14px "IBM Plex Sans KR",sans-serif;min-height:44px;padding:8px 14px;border-radius:22px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+.presets button:hover{border-color:var(--acc)}
+details.dlc{margin:0 0 12px;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px 14px}
+details.dlc summary{cursor:pointer;min-height:32px;font-weight:600}
+.dlcs{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:6px}
+.dlcs label{flex-direction:row;display:flex;align-items:center;gap:6px;font-size:15px;color:var(--ink);min-height:40px}
+.dlcs input{min-height:0;width:20px;height:20px}
+.grp{display:none;align-items:center;gap:10px;flex-wrap:wrap;background:var(--panel);border:1px solid var(--acc);border-radius:8px;padding:8px 12px;margin-bottom:12px}
+.var{font-size:13px;color:var(--acc);background:none;border:0;padding:0;cursor:pointer;font-weight:600;min-height:32px;text-align:left}
+.chg{font-size:12px;color:var(--mute)}
+details.help{font-size:14px;color:var(--mute);margin:0 0 14px}details.help summary{cursor:pointer;color:var(--ink);min-height:32px}
+.ico{display:inline-block;width:var(--s,22px);height:var(--s,22px);background:url(icons.webp) no-repeat;vertical-align:middle;flex:none;border-radius:4px}
+.tome{display:inline-flex;align-items:center;gap:4px}.tome .ico{--s:20px;margin-left:-3px}
+.meta .ico{--s:26px;margin-right:3px}
+.tl{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px;color:var(--mute);align-items:center}.tl>span{display:inline-flex;align-items:center;gap:4px}.tl .ico{--s:24px}.tl b{font-weight:600;color:var(--ink);margin-right:2px}
+.afl{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center}.afl span{display:inline-flex;align-items:center;gap:3px}.afl .ico{--s:20px}
+.tag{font-size:12px;border:1px solid var(--line);border-radius:10px;padding:1px 7px;margin-left:4px}
+@media(prefers-reduced-motion:no-preference){.card{transition:border-color .15s}.card:hover{border-color:var(--mute)}}
+</style>
+</head>
+<body>
+<section class="band hero"><div class="wrap">
+<h1>공개 빌드 3,322개를 플레이스타일로 고르기</h1>
+<p class="lede">AoW4 DB 빌드 공유 목록을 2026-12-10 패치 데이터로 해독했습니다. 삭제된 항목, 마법서 해금 순서, 특성 점수와 상충(특성끼리, 문화와 특성), 클래스와 지도자 기원 규칙에 걸리는 빌드는 뺐습니다. 필수 선택지(패치로 생긴 강탈·암흑 하위 문화, 예언 사회 특성의 친화, 옛 코드에서 빠진 클래스)가 비어 있는 빌드 144개는 남기고 카드에 보완 필요로 표시했습니다. 빌드마다 플레이스타일 태그, 주력 병종, 일관성 점수를 데이터로 붙였습니다. 아래 막대는 최종 친화가 가장 높은 쪽으로 나눈 빌드 수입니다.</p>
+<div class="dist" id="dist"><p>데이터를 불러오는 중…</p></div>
+<div class="stats" id="stats"></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>빌드 찾기</h2>
+<div class="presets" id="pre">
+<button type="button" data-p="intro">입문용: DLC 없음</button>
+<button type="button" data-p="coh">일관성 상위</button>
+<button type="button" data-p="cav">기병</button>
+<button type="button" data-p="rng">사수</button>
+<button type="button" data-p="sum">소환</button>
+<button type="button" data-p="und">언데드</button>
+<button type="button" data-p="mono">한 친화 몰빵</button>
+<button type="button" data-p="pvp">PVP·하드코어</button>
+<button type="button" data-p="reset">초기화</button>
+</div>
+<form id="f" autocomplete="off">
+<label>검색 (이름, 마법서, 특성)<input id="q" type="search" placeholder="예: 광신, 기병, 수양"></label>
+<label>플레이 축<select id="fk"><option value="">전체</option></select></label>
+<label>전투 형태<select id="fe"><option value="">전체</option></select></label>
+<label>최종 유닛<select id="fu"><option value="">전체</option></select></label>
+<label>태그<select id="fg"><option value="">전체</option></select></label>
+<label>주력 병종<select id="fm"><option value="">전체</option></select></label>
+<label>주 친화<select id="fa"><option value="">전체</option></select></label>
+<label>마법서 포함<select id="ft"><option value="">전체</option></select></label>
+<label>5티어 마법서<select id="fx"><option value="">전체</option></select></label>
+<label>문화<select id="fc"><option value="">전체</option></select></label>
+<label>형태<select id="ff"><option value="">전체</option></select></label>
+<label>지도자 기원<select id="fo"><option value="">전체</option></select></label>
+<label>정렬<select id="so"><option value="v">조회수 높은 순</option><option value="s">일관성 점수 순</option><option value="d">최근 등록 순</option><option value="n">이름순</option></select></label>
+</form>
+<details class="dlc" id="dlcbox"><summary id="dlcsum">보유 DLC: 전부 보유</summary><div class="dlcs" id="dlcs"></div></details>
+<details class="help"><summary>태그와 점수는 어떻게 매겼나요?</summary>
+<p>플레이스타일 태그는 게임 데이터에서 자동으로 붙였습니다. 마법서가 해금하는 유닛과 소환 유닛의 종류(언데드, 구성체, 악마 등), 인챈트가 걸리는 병종(enchantment_requisites), 형태 특성의 탈것을 읽었습니다. 소환·전투 마법·디버프·인챈트·내정·변이 태그는 해당 주문 수가 전체 빌드 중 상위 25%일 때 붙습니다. 주력 병종은 인챈트 대상이 평균보다 뚜렷하게 한 병종에 쏠렸을 때만 정하고, 탈것 특성이 있으면 돌격·기병으로 봅니다. 그 외에는 혼합입니다.</p>
+<p>일관성 점수(100점)는 강함이 아니라 설계가 한 방향으로 모였는지를 봅니다. 친화 집중(상위 두 친화의 비중) 40%, 병종 일치(인챈트가 주력 병종에 걸리는 정도) 40%, 핵심 도달(5티어를 몇 번째에 집는지, 8번째 이내 만점) 20%입니다. 실전 성능, 시너지의 질, 지도자 장비는 반영하지 못합니다.</p>
+<p>마법서가 6권 이상 겹치는 빌드는 한 묶음으로 보고, 조회수가 가장 높은 빌드를 대표로 둡니다. 묶음을 펼치면 다른 필터와 상관없이 묶음 전체를 보여 줍니다.</p><p>한 친화 몰빵 프리셋은 최종 친화의 60% 이상이 한 친화에 몰린 빌드만 남깁니다.</p></details>
+<div class="grp" id="grp"><span id="grpt"></span><button type="button" id="grpx">묶음 닫기</button></div>
+<div class="checks">
+<label><input type="checkbox" id="rp" checked> 대표 빌드만(비슷한 빌드 묶기)</label>
+<label><input type="checkbox" id="ok" checked> 마법서 7~13권 완성 빌드만</label>
+<label><input type="checkbox" id="nm" checked> 이름 있는 빌드만</label>
+<label><input type="checkbox" id="nd"> DLC 없는 빌드만</label>
+<label><input type="checkbox" id="pv"> PVP·하드코어 태그</label>
+<label><input type="checkbox" id="nw"> 보완 필요 빌드 빼기</label>
+</div>
+<p class="count" id="cnt"></p>
+<div class="list" id="list"></div>
+<div class="pager"><button id="prev" type="button">이전</button><span id="pg"></span><button id="next" type="button">다음</button></div>
+<p class="foot">출처: AoW4 Database(MinionsArt) 빌드 공유 목록, 2026-12-13 받은 3,747개 중 중복·모드판·패치 불일치·특성 규칙 위반을 뺀 것. 고대 흡혈귀의 순혈·혼혈 미선택은 플레이에 지장이 없어 남겼습니다. 조회수는 인기 지표일 뿐 강함을 뜻하지 않습니다. 10월 26일 등록 빌드는 대부분 예전 목록을 옮긴 것이라 실제 작성일과 다릅니다. 일부 문화(암흑·강탈·서약·상업 하위 문화, 건축가), 예언 사회 특성의 하위 선택, 영웅 클래스 이름은 게임 데이터에 한글명이 없어 임시 번역했습니다. 게임 한글판에서 둘 다 '적응력'인 두 형태 특성 중 2점짜리는 '적응력(Resilient)'으로 구분했습니다. 마법서 칩의 숫자는 티어입니다. 아이콘은 AoW4 Database의 게임 아이콘입니다.</p>
+<p class="foot">비공식 팬 제작 페이지이며 광고나 수익이 없습니다. Age of Wonders 4의 이름, 아이콘, 게임 데이터의 저작권은 Triumph Studios와 Paradox Interactive에 있습니다. 데이터와 아이콘 출처는 <a href="https://minionsart.github.io/aow4db/" target="_blank" rel="noopener">AoW4 Database</a>(MinionsArt)와 그 빌드 공유 목록이고, 각 빌드의 저작자는 원래 올린 사람입니다.</p>
+</div></section>
+
+<script>
+{
+const AF=['영체','혼돈','마테리움','자연','질서','그림자'];
+const AB={영:'영체',혼:'혼돈',마:'마테리움',자:'자연',질:'질서',그:'그림자'};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const col=a=>`var(--${a})`;
+let D=[],R=[],page=0,G=-1,OWN=null,MONO=false;const PER=24;let DL=[];let IM={cols:32,aff:[]};
+const ic=(n,s)=>n>=0?`<i class="ico" style="background-size:${IM.cols*(s||22)}px auto;background-position:-${(n%IM.cols)*(s||22)}px -${Math.floor(n/IM.cols)*(s||22)}px${s?';--s:'+s+'px':''}"></i>`:'';
+const top1=b=>{const t=b.a.reduce((x,y)=>x+y,0);return t?Math.max(...b.a)/t:0};
+const prim=b=>{let m=-1,k=0;b.a.forEach((v,i)=>{if(v>m){m=v;k=i}});return AF[k]};
+function opts(id,vals){$(id).insertAdjacentHTML('beforeend',vals.map(v=>`<option>${esc(v)}</option>`).join(''))}
+function freq(f){const c=new Map();D.forEach(b=>[].concat(f(b)).forEach(v=>v&&c.set(v,(c.get(v)||0)+1)));return [...c].sort((a,b)=>b[1]-a[1]).map(x=>x[0])}
+function hero(){
+  const c={};AF.forEach(a=>c[a]=0);D.forEach(b=>c[b.p]++);const mx=Math.max(...Object.values(c));
+  $('dist').innerHTML=AF.slice().sort((a,b)=>c[b]-c[a]).map(a=>`<div class="row"><span>${a}</span><div class="bar" style="width:${c[a]/mx*100}%;background:${col(a)}"></div><span class="num">${c[a].toLocaleString()}</span></div>`).join('');
+  const tc=freq(b=>b.t.map(t=>t[0]));
+  $('stats').innerHTML=[[D.filter(b=>b.ok).length.toLocaleString(),'마법서 7~13권 완성 빌드'],[D.filter(b=>b.v>=100).length,'조회수 100 이상'],[tc[0]+'의 서','가장 많이 쓰인 마법서']].map(([a,b])=>`<div><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join('');
+}
+function card(b){
+  const tot=b.a.reduce((x,y)=>x+y,0)||1;
+  const cu=b.sc?`${b.cu} - ${b.sc}`:b.cu;
+  const lead=[b.o,b.st,b.cl].filter(Boolean).join(' · ');
+  const tags=b.g.map(t=>`<span class="tag">${esc(t)}</span>`).join('');
+  return `<article class="card">
+<div class="top"><h3>${esc(b.n||'(이름 없음)')}${tags}</h3><span class="views">조회 ${b.v.toLocaleString()}</span></div>
+<div class="meta">${ic(b.ic.f,26)}<b>${esc(b.f)}</b> · ${b.ic.cu.map(n=>ic(n,26)).join('')}${esc(cu)}<br>${ic(b.ic.o,26)}${ic(b.ic.cl,26)}${esc(lead)}${b.as?' · 승천 '+esc(b.as):''}${b.am?' · 야망 '+esc(b.am):''}</div>
+${b.it?`<div class="intro"><span class="k">${esc(b.kw)}</span><span class="e">${esc(b.cf)}</span>${esc(b.it)}${b.fu?`<span class="u">최종 유닛: ${esc(b.fu)}</span>`:''}</div>`:''}
+<div class="chips">${b.tg.map((t,i)=>`<span class="chip${i==0&&t==b.mr?' main':''}">${esc(t)}</span>`).join('')||'<span class="chip">태그 없음</span>'}</div>
+<div class="score"><span class="sbig">${b.sco}</span><span>일관성 점수</span><span></span>${[['친화 집중',b.sc_[0]],['병종 일치',b.sc_[1]],['핵심 도달',b.sc_[2]]].map(([k,v])=>`<span>${k}</span><div><span style="width:${v}%"></span></div><span>${v}</span>`).join('')}</div>
+<div class="tomes">${b.t.map((t,j)=>{const a=[...t[2]].map(x=>AB[x]);const bg=a.length>1?`linear-gradient(90deg,${col(a[0])} 50%,${col(a[1])} 50%)`:a.length?col(a[0]):'#666';return `<span class="tome" style="background:${bg}">${ic(b.ic.t[j],20)}<i>${t[1]}</i>${esc(t[0])}</span>`}).join('')}</div>
+<div class="aff">${AF.map((a,i)=>b.a[i]?`<span style="width:${b.a[i]/tot*100}%;background:${col(a)}"></span>`:'').join('')}</div>
+<div class="afl">최종 친화 ${AF.map((a,i)=>b.a[i]?`<span>${ic(IM.aff[i],20)}${a} ${b.a[i]}</span>`:'').join('')}</div>
+<div class="tl"><b>형태 특성</b>${b.ft.map((x,j)=>`<span>${ic(b.ic.ft[j],24)}${esc(x)}</span>`).join('')||'없음'}</div>
+<div class="tl"><b>사회 특성</b>${b.s.map((x,j)=>`<span>${ic(b.ic.s[j],24)}${esc(x)}</span>`).join('')||'없음'}</div>
+${b.dl.length?`<div class="tr">DLC: ${esc(b.dl.join(', '))}</div>`:''}
+${b.wn&&b.wn.length?`<div class="chg" style="color:var(--acc)">보완 필요: ${esc(b.wn.join(' / '))}</div>`:''}
+${b.vn&&G<0?`<button type="button" class="var" data-g="${b.i}">비슷한 빌드 ${b.vn}개 보기</button>`:''}
+${b.nt?`<div class="note">${esc(b.nt)}</div>`:''}
+<div class="acts"><a href="https://minionsart.github.io/aow4db/HTML/FactionCreator.html?u=${esc(b.c)}" target="_blank" rel="noopener">빌더에서 열기</a><button type="button" data-c="${esc(b.c)}">코드 복사</button></div>
+</article>`}
+function run(){
+  const q=$('q').value.trim().toLowerCase(),fa=$('fa').value,ft=$('ft').value,fx=$('fx').value,fc=$('fc').value,ff=$('ff').value,fo=$('fo').value;
+  const ok=$('ok').checked,nm=$('nm').checked,nd=$('nd').checked,pv=$('pv').checked,nw=$('nw').checked;
+  const fg=$('fg').value,fm=$('fm').value,fk=$('fk').value,fe=$('fe').value,fu=$('fu').value,rp=$('rp').checked;
+  R=G>=0?D.filter(b=>b.gr==G):D.filter(b=>(!rp||b.gr==b.i)&&(!fg||b.tg.includes(fg))&&(!fm||b.mr==fm)&&(!fk||b.kw==fk)&&(!fe||b.cf==fe)&&(!fu||b.fu.split('·').includes(fu))&&(!OWN||b.dl.every(x=>OWN.has(x)))&&(!nw||!b.wn.length)&&(!ok||b.ok)&&(!nm||b.n)&&(!nd||!b.dl.length)&&(!pv||b.g.some(g=>g=='PVP'||g=='Hardcore'))&&(!fa||b.p==fa)&&(!ft||b.t.some(t=>t[0]==ft))&&(!fx||b.x==fx)&&(!fc||b.cu==fc)&&(!ff||b.f==ff)&&(!fo||b.o==fo)&&(!q||b.s_.includes(q))&&(!MONO||top1(b)>=0.6));
+  const so=$('so').value;
+  R.sort(so=='s'?(a,b)=>b.sco-a.sco||b.v-a.v:so=='v'?(a,b)=>b.v-a.v:so=='d'?(a,b)=>b.d<a.d?-1:b.d>a.d?1:b.v-a.v:(a,b)=>a.n.localeCompare(b.n,'ko'));
+  page=0;draw();
+  $('grp').style.display=G>=0?'flex':'none';if(G>=0)$('grpt').textContent=`「${D[G].n||'이름 없음'}」 묶음: 대표 포함 ${R.length}개 (다른 필터는 잠시 꺼짐)`;
+  try{localStorage.setItem('aow4cat2',JSON.stringify({q:$('q').value,fa,ft,fx,fc,ff,fo,fg,fm,fk,fe,fu,so,ok,nm,nd,pv,rp,nw,mono:MONO,own:OWN?[...OWN]:null}))}catch(e){}
+}
+function active(){const L={q:'검색',fk:'플레이 축',fe:'전투 형태',fu:'최종 유닛',fg:'태그',fm:'주력 병종',fa:'주 친화',ft:'마법서',fx:'5티어',fc:'문화',ff:'형태',fo:'지도자 기원'};const r=Object.keys(L).filter(k=>$(k).value).map(k=>L[k]+' '+$(k).value);['nd','pv','nw'].forEach(k=>$(k).checked&&r.push({nd:'DLC 없는 빌드만',pv:'PVP·하드코어',nw:'보완 필요 빼기'}[k]));if(OWN)r.push('보유 DLC 제한');if(MONO)r.push('한 친화 몰빵');return r}
+function draw(){
+  const n=Math.max(1,Math.ceil(R.length/PER));page=Math.min(page,n-1);
+  $('cnt').textContent=`${R.length.toLocaleString()}개 빌드`+(MONO&&G<0?' · 한 친화 몰빵 적용 중(한 친화 60% 이상, 검색·필터를 바꾸면 해제)':'');
+  $('list').innerHTML=R.slice(page*PER,page*PER+PER).map(card).join('')||`<p>조건에 맞는 빌드가 없습니다. 켜진 조건: ${esc(active().join(', ')||'없음')}</p>`;
+  $('pg').textContent=`${page+1} / ${n}`;$('prev').disabled=page==0;$('next').disabled=page>=n-1;
+}
+function init(){
+  D.forEach((b,i)=>{b.i=i;b.p=prim(b);b.s_=[...b.tg,b.kw,b.cf,b.fu,b.it,b.n,b.f,b.cu,b.sc,b.o,b.st,b.cl,b.as,b.am,b.nt,...b.ft,...b.s,...b.t.map(t=>t[0])].join(' ').toLowerCase()});
+  hero();
+  opts('fg',freq(b=>b.tg));opts('fm',freq(b=>b.mr));opts('fk',freq(b=>b.kw?[b.kw]:[]));opts('fe',freq(b=>b.cf?[b.cf]:[]));opts('fu',freq(b=>b.fu?b.fu.split('·'):[]));opts('fa',AF);
+  DL=freq(b=>b.dl).sort((a,b)=>a.localeCompare(b,'ko'));
+  $('dlcs').innerHTML=DL.map(x=>`<label><input type="checkbox" value="${esc(x)}" checked> ${esc(x)}</label>`).join('');opts('ft',freq(b=>b.t.map(t=>t[0])).sort((a,b)=>a.localeCompare(b,'ko')));opts('fx',freq(b=>b.x));opts('fc',freq(b=>b.cu));opts('ff',freq(b=>b.f));opts('fo',freq(b=>b.o));
+  try{const s=JSON.parse(localStorage.getItem('aow4cat2')||'null');if(s){['q','fa','ft','fx','fc','ff','fo','fg','fm','fk','fe','fu','so'].forEach(k=>{if(s[k]!=null)$(k).value=s[k]});['ok','nm','nd','pv','rp','nw'].forEach(k=>$(k).checked=!!s[k]);MONO=!!s.mono;if(s.own){OWN=new Set(s.own);$('dlcs').querySelectorAll('input').forEach(c=>c.checked=OWN.has(c.value))}}}catch(e){}
+  dlcSum();
+  run();
+}
+function dlcSum(){const n=OWN?OWN.size:DL.length;$('dlcsum').textContent=n==DL.length?'보유 DLC: 전부 보유':`보유 DLC: ${n}개 선택 (그 안에서 짤 수 있는 빌드만)`}
+$('dlcs').addEventListener('change',()=>{const c=[...$('dlcs').querySelectorAll('input:checked')].map(x=>x.value);OWN=c.length==DL.length?null:new Set(c);dlcSum();run()});
+$('grpx').addEventListener('click',()=>{G=-1;run()});
+const PRE={intro:{nd:1,ok:1,nm:1,rp:1,nw:1,so:'v'},coh:{ok:1,nm:1,rp:1,so:'s'},cav:{fm:'돌격·기병',ok:1,nm:1,rp:1,so:'v'},rng:{fm:'사수',ok:1,nm:1,rp:1,so:'v'},sum:{fg:'소환',ok:1,nm:1,rp:1,so:'v'},und:{fg:'언데드',ok:1,nm:1,rp:1,so:'v'},mono:{ok:1,nm:1,rp:1,so:'s',q:''},pvp:{pv:1,ok:1,rp:1,so:'v'},reset:{ok:1,nm:1,rp:1,so:'v'}};
+$('pre').addEventListener('click',e=>{const k=e.target.dataset?.p;if(!k)return;const p=PRE[k];G=-1;MONO=k=='mono';
+  ['q','fa','ft','fx','fc','ff','fo','fg','fm','fk','fe','fu'].forEach(x=>$(x).value=p[x]||'');$('so').value=p.so;['ok','nm','nd','pv','rp','nw'].forEach(x=>$(x).checked=!!p[x]);run()});
+let RQ=0;const rerun=()=>{if(RQ)return;RQ=requestAnimationFrame(()=>{RQ=0;MONO=false;run()})};$('f').addEventListener('input',rerun);$('f').addEventListener('change',rerun);$('f').addEventListener('submit',e=>e.preventDefault());
+document.querySelector('.checks').addEventListener('change',run);
+$('prev').addEventListener('click',()=>{page--;draw();$('cnt').scrollIntoView()});
+$('next').addEventListener('click',()=>{page++;draw();$('cnt').scrollIntoView()});
+$('list').addEventListener('click',async e=>{const v=e.target.closest('button[data-g]');if(v){G=+v.dataset.g;run();$('cnt').scrollIntoView();return}const b=e.target.closest('button[data-c]');if(!b)return;try{await navigator.clipboard.writeText(b.dataset.c);b.textContent='복사됨'}catch(x){b.textContent='복사 실패'}setTimeout(()=>b.textContent='코드 복사',1500)});
+(async()=>{
+  try{
+    try{IM=await (await fetch('iconmeta.json')).json()}catch(e){}
+    const r=await fetch('builds.json');const rd=r.body.getReader();const ch=[];let got=0;
+    for(;;){const {done,value}=await rd.read();if(done)break;ch.push(value);got+=value.length;$('dist').innerHTML=`<p>데이터를 불러오는 중… ${(got/1048576).toFixed(1)} MB</p>`}
+    D=JSON.parse(new TextDecoder().decode(await new Blob(ch).arrayBuffer()));init();
+  }catch(e){$('dist').innerHTML='<p>데이터를 불러오지 못했습니다. 새로고침해 주세요.</p>'}
+})();
+}
+</script>
+</body>
+</html>
