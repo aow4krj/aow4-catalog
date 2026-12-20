@@ -161,7 +161,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const col=a=>`var(--${a})`;
 let D=[],R=[],page=0,G=-1,OWN=null,MONO=false;const PER=24;let DL=[];let IM={cols:32,aff:[]};
 const ic=(n,s)=>n>=0?`<i class="ico" style="background-size:${IM.cols*(s||22)}px auto;background-position:-${(n%IM.cols)*(s||22)}px -${Math.floor(n/IM.cols)*(s||22)}px${s?';--s:'+s+'px':''}"></i>`:'';
-const UNIT=['정령','악마','언데드','구성체','드래곤','식물','요정','야수','거미'],STRAT=['소환','전투 마법','디버프','변이','인챈트','내정·도시'];
+const UNIT=['천상','정령','악마','언데드','구성체','드래곤','식물','요정','야수','거미'],STRAT=['소환','전투 마법','디버프','변이','인챈트','내정·도시'];
 const isM=x=>x.includes('탈것');const NOSC='-';let HL=new Set();
 const TK=['q','fa','ft','fx','fc','fsc','fs1','fs2','fmt','fft','ff','fo','fg','fy','fm','fk','fe','fu'];
 const top1=b=>{const t=b.a.reduce((x,y)=>x+y,0);return t?Math.max(...b.a)/t:0};
