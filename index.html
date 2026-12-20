@@ -159,7 +159,7 @@ const AB={영:'영체',혼:'혼돈',마:'마테리움',자:'자연',질:'질서'
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const col=a=>`var(--${a})`;
-let D=[],R=[],page=0,G=-1,OWN=null,MONO=false;const PER=24;let DL=[];let IM={cols:32,aff:[]};
+let LOOSE=0,D=[],R=[],page=0,G=-1,OWN=null,MONO=false;const PER=24;let DL=[];let IM={cols:32,aff:[]};
 const ic=(n,s)=>n>=0?`<i class="ico" style="background-size:${IM.cols*(s||22)}px auto;background-position:-${(n%IM.cols)*(s||22)}px -${Math.floor(n/IM.cols)*(s||22)}px${s?';--s:'+s+'px':''}"></i>`:'';
 const UNIT=['천상','정령','악마','언데드','구성체','드래곤','식물','요정','야수','거미'],STRAT=['소환','전투 마법','디버프','변이','인챈트','내정·도시'];
 const isM=x=>x.includes('탈것');const NOSC='-';let HL=new Set();
@@ -201,7 +201,8 @@ function run(){
   const ok=$('ok').checked,nm=$('nm').checked,nd=$('nd').checked,pv=$('pv').checked,nw=$('nw').checked;
   const fsc=$('fsc').value,fs1=$('fs1').value,fs2=$('fs2').value,fmt=$('fmt').value,fft=$('fft').value,fy=$('fy').value;HL=new Set([fsc,fs1,fs2,fmt,fft].filter(Boolean));
   const fg=$('fg').value,fm=$('fm').value,fk=$('fk').value,fe=$('fe').value,fu=$('fu').value,rp=$('rp').checked;
-  R=G>=0?D.filter(b=>b.gr==G):D.filter(b=>(!rp||b.gr==b.i)&&(!fg||b.tg.includes(fg))&&(!fy||b.tg.includes(fy))&&(!fsc||(fsc==NOSC?!b.sc:b.sc==fsc))&&(!fs1||b.s.includes(fs1))&&(!fs2||b.s.includes(fs2))&&(!fmt||(fmt=='*'?b.ft.some(isM):b.ft.includes(fmt)))&&(!fft||b.ft.includes(fft))&&(!fm||b.mr==fm)&&(!fk||b.kw==fk)&&(!fe||b.cf==fe)&&(!fu||b.fu.split('·').includes(fu))&&(!OWN||b.dl.every(x=>OWN.has(x)))&&(!nw||!b.wn.length)&&(!ok||b.ok)&&(!nm||b.n)&&(!nd||!b.dl.length)&&(!pv||b.g.some(g=>g=='PVP'||g=='Hardcore'))&&(!fa||b.p==fa)&&(!ft||b.t.some(t=>t[0]==ft))&&(!fx||b.x==fx)&&(!fc||b.cu==fc)&&(!ff||b.f==ff)&&(!fo||b.o==fo)&&(!q||b.s_.includes(q))&&(!MONO||top1(b)>=0.6));
+  const F=(rp,ok,nm)=>D.filter(b=>(!rp||b.gr==b.i)&&(!fg||b.tg.includes(fg))&&(!fy||b.tg.includes(fy))&&(!fsc||(fsc==NOSC?!b.sc:b.sc==fsc))&&(!fs1||b.s.includes(fs1))&&(!fs2||b.s.includes(fs2))&&(!fmt||(fmt=='*'?b.ft.some(isM):b.ft.includes(fmt)))&&(!fft||b.ft.includes(fft))&&(!fm||b.mr==fm)&&(!fk||b.kw==fk)&&(!fe||b.cf==fe)&&(!fu||b.fu.split('·').includes(fu))&&(!OWN||b.dl.every(x=>OWN.has(x)))&&(!nw||!b.wn.length)&&(!ok||b.ok)&&(!nm||b.n)&&(!nd||!b.dl.length)&&(!pv||b.g.some(g=>g=='PVP'||g=='Hardcore'))&&(!fa||b.p==fa)&&(!ft||b.t.some(t=>t[0]==ft))&&(!fx||b.x==fx)&&(!fc||b.cu==fc)&&(!ff||b.f==ff)&&(!fo||b.o==fo)&&(!q||b.s_.includes(q))&&(!MONO||top1(b)>=0.6));
+  R=G>=0?D.filter(b=>b.gr==G):F(rp,ok,nm);LOOSE=R.length||G>=0?0:F(false,false,false).length;
   const so=$('so').value;
   R.sort(so=='s'?(a,b)=>b.sco-a.sco||b.v-a.v:so=='v'?(a,b)=>b.v-a.v:so=='d'?(a,b)=>b.d<a.d?-1:b.d>a.d?1:b.v-a.v:(a,b)=>a.n.localeCompare(b.n,'ko'));
   page=0;draw();
@@ -212,7 +213,7 @@ function active(){const L={q:'검색',fk:'플레이 축',fe:'전투 형태',fu:'
 function draw(){
   const n=Math.max(1,Math.ceil(R.length/PER));page=Math.min(page,n-1);
   $('cnt').textContent=`${R.length.toLocaleString()}개 빌드`+(MONO&&G<0?' · 한 친화 몰빵 적용 중(한 친화 60% 이상, 검색·필터를 바꾸면 해제)':'');
-  $('list').innerHTML=R.slice(page*PER,page*PER+PER).map(card).join('')||`<p>조건에 맞는 빌드가 없습니다. 켜진 조건: ${esc(active().join(', ')||'없음')}</p>`;
+  $('list').innerHTML=R.slice(page*PER,page*PER+PER).map(card).join('')||`<p>조건에 맞는 빌드가 없습니다. 켜진 조건: ${esc(active().join(', ')||'없음')}${LOOSE?`<br>아래 체크(대표 빌드만, 7~13권 완성 빌드만, 이름 있는 빌드만)를 끄면 ${LOOSE.toLocaleString()}개가 나옵니다.`:''}</p>`;
   $('pg').textContent=`${page+1} / ${n}`;$('prev').disabled=page==0;$('next').disabled=page>=n-1;
 }
 function init(){
