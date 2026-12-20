@@ -81,6 +81,8 @@ details.help{font-size:14px;color:var(--mute);margin:0 0 14px}details.help summa
 .meta .ico{--s:26px;margin-right:3px}
 .tl{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px;color:var(--mute);align-items:center}.tl>span{display:inline-flex;align-items:center;gap:4px}.tl .ico{--s:24px}.tl b{font-weight:600;color:var(--ink);margin-right:2px}
 .afl{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center}.afl span{display:inline-flex;align-items:center;gap:3px}.afl .ico{--s:20px}
+details.bld{margin:0 0 12px;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px 14px}details.bld summary{cursor:pointer;min-height:32px;font-weight:600}details.bld .g{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px;margin-top:8px}
+.tl span.hit,.meta .hit{color:var(--acc);font-weight:600}
 .tag{font-size:12px;border:1px solid var(--line);border-radius:10px;padding:1px 7px;margin-left:4px}
 @media(prefers-reduced-motion:no-preference){.card{transition:border-color .15s}.card:hover{border-color:var(--mute)}}
 </style>
@@ -111,19 +113,27 @@ details.help{font-size:14px;color:var(--mute);margin:0 0 14px}details.help summa
 <label>플레이 축<select id="fk"><option value="">전체</option></select></label>
 <label>전투 형태<select id="fe"><option value="">전체</option></select></label>
 <label>최종 유닛<select id="fu"><option value="">전체</option></select></label>
-<label>태그<select id="fg"><option value="">전체</option></select></label>
+<label>유닛 계열<select id="fg"><option value="">전체</option></select></label>
+<label>전략 요소<select id="fy"><option value="">전체</option></select></label>
 <label>주력 병종<select id="fm"><option value="">전체</option></select></label>
 <label>주 친화<select id="fa"><option value="">전체</option></select></label>
 <label>마법서 포함<select id="ft"><option value="">전체</option></select></label>
 <label>5티어 마법서<select id="fx"><option value="">전체</option></select></label>
-<label>문화<select id="fc"><option value="">전체</option></select></label>
-<label>형태<select id="ff"><option value="">전체</option></select></label>
-<label>지도자 기원<select id="fo"><option value="">전체</option></select></label>
 <label>정렬<select id="so"><option value="v">조회수 높은 순</option><option value="s">일관성 점수 순</option><option value="d">최근 등록 순</option><option value="n">이름순</option></select></label>
 </form>
+<details class="bld" id="bld"><summary id="bldsum">빌드 구성으로 찾기: 문화·하위 문화·사회 특성·탈것·형태</summary><div class="g" id="bldf">
+<label>문화<select id="fc"><option value="">전체</option></select></label>
+<label>하위 문화<select id="fsc" disabled><option value="">문화를 먼저 고르세요</option></select></label>
+<label>사회 특성<select id="fs1"><option value="">전체</option></select></label>
+<label>사회 특성 (함께)<select id="fs2"><option value="">전체</option></select></label>
+<label>탈것<select id="fmt"><option value="">전체</option><option value="*">탈것 있음 (아무거나)</option></select></label>
+<label>형태 특성<select id="fft"><option value="">전체</option></select></label>
+<label>형태<select id="ff"><option value="">전체</option></select></label>
+<label>지도자 기원<select id="fo"><option value="">전체</option></select></label>
+</div></details>
 <details class="dlc" id="dlcbox"><summary id="dlcsum">보유 DLC: 전부 보유</summary><div class="dlcs" id="dlcs"></div></details>
 <details class="help"><summary>태그와 점수는 어떻게 매겼나요?</summary>
-<p>플레이스타일 태그는 게임 데이터에서 자동으로 붙였습니다. 마법서가 해금하는 유닛과 소환 유닛의 종류(언데드, 구성체, 악마 등), 인챈트가 걸리는 병종(enchantment_requisites), 형태 특성의 탈것을 읽었습니다. 소환·전투 마법·디버프·인챈트·내정·변이 태그는 해당 주문 수가 전체 빌드 중 상위 25%일 때 붙습니다. 주력 병종은 인챈트 대상이 평균보다 뚜렷하게 한 병종에 쏠렸을 때만 정하고, 탈것 특성이 있으면 돌격·기병으로 봅니다. 그 외에는 혼합입니다.</p>
+<p>플레이스타일 태그는 게임 데이터에서 자동으로 붙였습니다. 마법서가 해금하는 유닛과 소환 유닛의 종류(언데드, 구성체, 악마 등), 인챈트가 걸리는 병종(enchantment_requisites), 형태 특성의 탈것을 읽었습니다. 소환·전투 마법·디버프·인챈트·내정·변이 태그는 해당 주문 수가 전체 빌드 중 상위 25%일 때 붙습니다. 주력 병종은 인챈트 대상이 평균보다 뚜렷하게 한 병종에 쏠렸을 때만 정하고, 탈것 특성이 있으면 돌격·기병으로 봅니다. 그 외에는 혼합입니다. 병종(돌격·기병, 방패병, 사수 등)은 주력 병종 필터로 고르고, 태그는 유닛 계열(정령·악마·언데드 등)과 전략 요소(소환·전투 마법 등)로 나눠 둘을 함께 걸 수 있습니다.</p><p>빌드 구성 필터에서 사회 특성 두 칸은 둘 다 가진 빌드만 남깁니다. 탈것은 형태 특성 중 탈것만 따로 모은 것입니다. 강탈·암흑의 "하위 문화 미지정"은 하위 문화가 생기기 전에 만든 빌드입니다.</p>
 <p>일관성 점수(100점)는 강함이 아니라 설계가 한 방향으로 모였는지를 봅니다. 친화 집중(상위 두 친화의 비중) 40%, 병종 일치(인챈트가 주력 병종에 걸리는 정도) 40%, 핵심 도달(5티어를 몇 번째에 집는지, 8번째 이내 만점) 20%입니다. 실전 성능, 시너지의 질, 지도자 장비는 반영하지 못합니다.</p>
 <p>마법서가 6권 이상 겹치는 빌드는 한 묶음으로 보고, 조회수가 가장 높은 빌드를 대표로 둡니다. 묶음을 펼치면 다른 필터와 상관없이 묶음 전체를 보여 줍니다.</p><p>한 친화 몰빵 프리셋은 최종 친화의 60% 이상이 한 친화에 몰린 빌드만 남깁니다.</p></details>
 <div class="grp" id="grp"><span id="grpt"></span><button type="button" id="grpx">묶음 닫기</button></div>
@@ -151,6 +161,9 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const col=a=>`var(--${a})`;
 let D=[],R=[],page=0,G=-1,OWN=null,MONO=false;const PER=24;let DL=[];let IM={cols:32,aff:[]};
 const ic=(n,s)=>n>=0?`<i class="ico" style="background-size:${IM.cols*(s||22)}px auto;background-position:-${(n%IM.cols)*(s||22)}px -${Math.floor(n/IM.cols)*(s||22)}px${s?';--s:'+s+'px':''}"></i>`:'';
+const UNIT=['정령','악마','언데드','구성체','드래곤','식물','요정','야수','거미'],STRAT=['소환','전투 마법','디버프','변이','인챈트','내정·도시'];
+const isM=x=>x.includes('탈것');const NOSC='-';let HL=new Set();
+const TK=['q','fa','ft','fx','fc','fsc','fs1','fs2','fmt','fft','ff','fo','fg','fy','fm','fk','fe','fu'];
 const top1=b=>{const t=b.a.reduce((x,y)=>x+y,0);return t?Math.max(...b.a)/t:0};
 const prim=b=>{let m=-1,k=0;b.a.forEach((v,i)=>{if(v>m){m=v;k=i}});return AF[k]};
 function opts(id,vals){$(id).insertAdjacentHTML('beforeend',vals.map(v=>`<option>${esc(v)}</option>`).join(''))}
@@ -168,15 +181,15 @@ function card(b){
   const tags=b.g.map(t=>`<span class="tag">${esc(t)}</span>`).join('');
   return `<article class="card">
 <div class="top"><h3>${esc(b.n||'(이름 없음)')}${tags}</h3><span class="views">조회 ${b.v.toLocaleString()}</span></div>
-<div class="meta">${ic(b.ic.f,26)}<b>${esc(b.f)}</b> · ${b.ic.cu.map(n=>ic(n,26)).join('')}${esc(cu)}<br>${ic(b.ic.o,26)}${ic(b.ic.cl,26)}${esc(lead)}${b.as?' · 승천 '+esc(b.as):''}${b.am?' · 야망 '+esc(b.am):''}</div>
+<div class="meta">${ic(b.ic.f,26)}<b>${esc(b.f)}</b> · ${b.ic.cu.map(n=>ic(n,26)).join('')}${HL.has(b.sc)?`${esc(b.cu)} - <span class="hit">${esc(b.sc)}</span>`:esc(cu)}<br>${ic(b.ic.o,26)}${ic(b.ic.cl,26)}${esc(lead)}${b.as?' · 승천 '+esc(b.as):''}${b.am?' · 야망 '+esc(b.am):''}</div>
 ${b.it?`<div class="intro"><span class="k">${esc(b.kw)}</span><span class="e">${esc(b.cf)}</span>${esc(b.it)}${b.fu?`<span class="u">최종 유닛: ${esc(b.fu)}</span>`:''}</div>`:''}
 <div class="chips">${b.tg.map((t,i)=>`<span class="chip${i==0&&t==b.mr?' main':''}">${esc(t)}</span>`).join('')||'<span class="chip">태그 없음</span>'}</div>
 <div class="score"><span class="sbig">${b.sco}</span><span>일관성 점수</span><span></span>${[['친화 집중',b.sc_[0]],['병종 일치',b.sc_[1]],['핵심 도달',b.sc_[2]]].map(([k,v])=>`<span>${k}</span><div><span style="width:${v}%"></span></div><span>${v}</span>`).join('')}</div>
 <div class="tomes">${b.t.map((t,j)=>{const a=[...t[2]].map(x=>AB[x]);const bg=a.length>1?`linear-gradient(90deg,${col(a[0])} 50%,${col(a[1])} 50%)`:a.length?col(a[0]):'#666';return `<span class="tome" style="background:${bg}">${ic(b.ic.t[j],20)}<i>${t[1]}</i>${esc(t[0])}</span>`}).join('')}</div>
 <div class="aff">${AF.map((a,i)=>b.a[i]?`<span style="width:${b.a[i]/tot*100}%;background:${col(a)}"></span>`:'').join('')}</div>
 <div class="afl">최종 친화 ${AF.map((a,i)=>b.a[i]?`<span>${ic(IM.aff[i],20)}${a} ${b.a[i]}</span>`:'').join('')}</div>
-<div class="tl"><b>형태 특성</b>${b.ft.map((x,j)=>`<span>${ic(b.ic.ft[j],24)}${esc(x)}</span>`).join('')||'없음'}</div>
-<div class="tl"><b>사회 특성</b>${b.s.map((x,j)=>`<span>${ic(b.ic.s[j],24)}${esc(x)}</span>`).join('')||'없음'}</div>
+<div class="tl"><b>형태 특성</b>${b.ft.map((x,j)=>`<span${HL.has(x)||(HL.has('*')&&isM(x))?' class="hit"':''}>${ic(b.ic.ft[j],24)}${esc(x)}</span>`).join('')||'없음'}</div>
+<div class="tl"><b>사회 특성</b>${b.s.map((x,j)=>`<span${HL.has(x)?' class="hit"':''}>${ic(b.ic.s[j],24)}${esc(x)}</span>`).join('')||'없음'}</div>
 ${b.dl.length?`<div class="tr">DLC: ${esc(b.dl.join(', '))}</div>`:''}
 ${b.wn&&b.wn.length?`<div class="chg" style="color:var(--acc)">보완 필요: ${esc(b.wn.join(' / '))}</div>`:''}
 ${b.vn&&G<0?`<button type="button" class="var" data-g="${b.i}">비슷한 빌드 ${b.vn}개 보기</button>`:''}
@@ -186,15 +199,16 @@ ${b.nt?`<div class="note">${esc(b.nt)}</div>`:''}
 function run(){
   const q=$('q').value.trim().toLowerCase(),fa=$('fa').value,ft=$('ft').value,fx=$('fx').value,fc=$('fc').value,ff=$('ff').value,fo=$('fo').value;
   const ok=$('ok').checked,nm=$('nm').checked,nd=$('nd').checked,pv=$('pv').checked,nw=$('nw').checked;
+  const fsc=$('fsc').value,fs1=$('fs1').value,fs2=$('fs2').value,fmt=$('fmt').value,fft=$('fft').value,fy=$('fy').value;HL=new Set([fsc,fs1,fs2,fmt,fft].filter(Boolean));
   const fg=$('fg').value,fm=$('fm').value,fk=$('fk').value,fe=$('fe').value,fu=$('fu').value,rp=$('rp').checked;
-  R=G>=0?D.filter(b=>b.gr==G):D.filter(b=>(!rp||b.gr==b.i)&&(!fg||b.tg.includes(fg))&&(!fm||b.mr==fm)&&(!fk||b.kw==fk)&&(!fe||b.cf==fe)&&(!fu||b.fu.split('·').includes(fu))&&(!OWN||b.dl.every(x=>OWN.has(x)))&&(!nw||!b.wn.length)&&(!ok||b.ok)&&(!nm||b.n)&&(!nd||!b.dl.length)&&(!pv||b.g.some(g=>g=='PVP'||g=='Hardcore'))&&(!fa||b.p==fa)&&(!ft||b.t.some(t=>t[0]==ft))&&(!fx||b.x==fx)&&(!fc||b.cu==fc)&&(!ff||b.f==ff)&&(!fo||b.o==fo)&&(!q||b.s_.includes(q))&&(!MONO||top1(b)>=0.6));
+  R=G>=0?D.filter(b=>b.gr==G):D.filter(b=>(!rp||b.gr==b.i)&&(!fg||b.tg.includes(fg))&&(!fy||b.tg.includes(fy))&&(!fsc||(fsc==NOSC?!b.sc:b.sc==fsc))&&(!fs1||b.s.includes(fs1))&&(!fs2||b.s.includes(fs2))&&(!fmt||(fmt=='*'?b.ft.some(isM):b.ft.includes(fmt)))&&(!fft||b.ft.includes(fft))&&(!fm||b.mr==fm)&&(!fk||b.kw==fk)&&(!fe||b.cf==fe)&&(!fu||b.fu.split('·').includes(fu))&&(!OWN||b.dl.every(x=>OWN.has(x)))&&(!nw||!b.wn.length)&&(!ok||b.ok)&&(!nm||b.n)&&(!nd||!b.dl.length)&&(!pv||b.g.some(g=>g=='PVP'||g=='Hardcore'))&&(!fa||b.p==fa)&&(!ft||b.t.some(t=>t[0]==ft))&&(!fx||b.x==fx)&&(!fc||b.cu==fc)&&(!ff||b.f==ff)&&(!fo||b.o==fo)&&(!q||b.s_.includes(q))&&(!MONO||top1(b)>=0.6));
   const so=$('so').value;
   R.sort(so=='s'?(a,b)=>b.sco-a.sco||b.v-a.v:so=='v'?(a,b)=>b.v-a.v:so=='d'?(a,b)=>b.d<a.d?-1:b.d>a.d?1:b.v-a.v:(a,b)=>a.n.localeCompare(b.n,'ko'));
   page=0;draw();
-  $('grp').style.display=G>=0?'flex':'none';if(G>=0)$('grpt').textContent=`「${D[G].n||'이름 없음'}」 묶음: 대표 포함 ${R.length}개 (다른 필터는 잠시 꺼짐)`;
-  try{localStorage.setItem('aow4cat2',JSON.stringify({q:$('q').value,fa,ft,fx,fc,ff,fo,fg,fm,fk,fe,fu,so,ok,nm,nd,pv,rp,nw,mono:MONO,own:OWN?[...OWN]:null}))}catch(e){}
+  bldSum();$('grp').style.display=G>=0?'flex':'none';if(G>=0)$('grpt').textContent=`「${D[G].n||'이름 없음'}」 묶음: 대표 포함 ${R.length}개 (다른 필터는 잠시 꺼짐)`;
+  try{localStorage.setItem('aow4cat2',JSON.stringify({fsc,fs1,fs2,fmt,fft,fy,q:$('q').value,fa,ft,fx,fc,ff,fo,fg,fm,fk,fe,fu,so,ok,nm,nd,pv,rp,nw,mono:MONO,own:OWN?[...OWN]:null}))}catch(e){}
 }
-function active(){const L={q:'검색',fk:'플레이 축',fe:'전투 형태',fu:'최종 유닛',fg:'태그',fm:'주력 병종',fa:'주 친화',ft:'마법서',fx:'5티어',fc:'문화',ff:'형태',fo:'지도자 기원'};const r=Object.keys(L).filter(k=>$(k).value).map(k=>L[k]+' '+$(k).value);['nd','pv','nw'].forEach(k=>$(k).checked&&r.push({nd:'DLC 없는 빌드만',pv:'PVP·하드코어',nw:'보완 필요 빼기'}[k]));if(OWN)r.push('보유 DLC 제한');if(MONO)r.push('한 친화 몰빵');return r}
+function active(){const L={q:'검색',fk:'플레이 축',fe:'전투 형태',fu:'최종 유닛',fg:'유닛 계열',fy:'전략 요소',fsc:'하위 문화',fs1:'사회 특성',fs2:'사회 특성',fmt:'탈것',fft:'형태 특성',fm:'주력 병종',fa:'주 친화',ft:'마법서',fx:'5티어',fc:'문화',ff:'형태',fo:'지도자 기원'};const r=Object.keys(L).filter(k=>$(k).value).map(k=>L[k]+' '+(k=='fmt'&&$(k).value=='*'?'있음':k=='fsc'&&$(k).value==NOSC?'미지정':$(k).value));['nd','pv','nw'].forEach(k=>$(k).checked&&r.push({nd:'DLC 없는 빌드만',pv:'PVP·하드코어',nw:'보완 필요 빼기'}[k]));if(OWN)r.push('보유 DLC 제한');if(MONO)r.push('한 친화 몰빵');return r}
 function draw(){
   const n=Math.max(1,Math.ceil(R.length/PER));page=Math.min(page,n-1);
   $('cnt').textContent=`${R.length.toLocaleString()}개 빌드`+(MONO&&G<0?' · 한 친화 몰빵 적용 중(한 친화 60% 이상, 검색·필터를 바꾸면 해제)':'');
@@ -204,20 +218,28 @@ function draw(){
 function init(){
   D.forEach((b,i)=>{b.i=i;b.p=prim(b);b.s_=[...b.tg,b.kw,b.cf,b.fu,b.it,b.n,b.f,b.cu,b.sc,b.o,b.st,b.cl,b.as,b.am,b.nt,...b.ft,...b.s,...b.t.map(t=>t[0])].join(' ').toLowerCase()});
   hero();
-  opts('fg',freq(b=>b.tg));opts('fm',freq(b=>b.mr));opts('fk',freq(b=>b.kw?[b.kw]:[]));opts('fe',freq(b=>b.cf?[b.cf]:[]));opts('fu',freq(b=>b.fu?b.fu.split('·'):[]));opts('fa',AF);
+  opts('fg',freq(b=>b.tg.filter(t=>UNIT.includes(t))));opts('fy',freq(b=>b.tg.filter(t=>STRAT.includes(t))));{const S=freq(b=>b.s);opts('fs1',S);opts('fs2',S)}opts('fmt',freq(b=>b.ft.filter(isM)));opts('fft',freq(b=>b.ft.filter(x=>!isM(x))));opts('fm',freq(b=>b.mr));opts('fk',freq(b=>b.kw?[b.kw]:[]));opts('fe',freq(b=>b.cf?[b.cf]:[]));opts('fu',freq(b=>b.fu?b.fu.split('·'):[]));opts('fa',AF);
   DL=freq(b=>b.dl).sort((a,b)=>a.localeCompare(b,'ko'));
   $('dlcs').innerHTML=DL.map(x=>`<label><input type="checkbox" value="${esc(x)}" checked> ${esc(x)}</label>`).join('');opts('ft',freq(b=>b.t.map(t=>t[0])).sort((a,b)=>a.localeCompare(b,'ko')));opts('fx',freq(b=>b.x));opts('fc',freq(b=>b.cu));opts('ff',freq(b=>b.f));opts('fo',freq(b=>b.o));
-  try{const s=JSON.parse(localStorage.getItem('aow4cat2')||'null');if(s){['q','fa','ft','fx','fc','ff','fo','fg','fm','fk','fe','fu','so'].forEach(k=>{if(s[k]!=null)$(k).value=s[k]});['ok','nm','nd','pv','rp','nw'].forEach(k=>$(k).checked=!!s[k]);MONO=!!s.mono;if(s.own){OWN=new Set(s.own);$('dlcs').querySelectorAll('input').forEach(c=>c.checked=OWN.has(c.value))}}}catch(e){}
-  dlcSum();
+  try{const s=JSON.parse(localStorage.getItem('aow4cat2')||'null');if(s){['q','fa','ft','fx','fc','fs1','fs2','fmt','fft','ff','fo','fg','fy','fm','fk','fe','fu','so'].forEach(k=>{if(s[k]!=null)$(k).value=s[k]});scOpts();if(s.fsc!=null)$('fsc').value=s.fsc;['ok','nm','nd','pv','rp','nw'].forEach(k=>$(k).checked=!!s[k]);MONO=!!s.mono;if(s.own){OWN=new Set(s.own);$('dlcs').querySelectorAll('input').forEach(c=>c.checked=OWN.has(c.value))}}}catch(e){}
+  dlcSum();scOpts(true);
+  if(TK.slice(4).some(k=>['fc','fsc','fs1','fs2','fmt','fft','ff','fo'].includes(k)&&$(k).value))$('bld').open=true;
   run();
 }
+function scOpts(keep){const c=$('fc').value,e=$('fsc'),v=e.value;
+  if(!c){e.innerHTML='<option value="">문화를 먼저 고르세요</option>';e.disabled=true;return}
+  const B=D.filter(b=>b.cu==c),L=freq(b=>b.cu==c&&b.sc?[b.sc]:[]);
+  if(!L.length){e.innerHTML='<option value="">하위 문화 없음</option>';e.disabled=true;return}
+  e.disabled=false;e.innerHTML='<option value="">전체</option>'+L.map(x=>`<option>${esc(x)}</option>`).join('')+(B.some(b=>!b.sc)?`<option value="${NOSC}">하위 문화 미지정</option>`:'');
+  if(keep&&[...e.options].some(o=>o.value==v))e.value=v}
+function bldSum(){const n=['fc','fsc','fs1','fs2','fmt','fft','ff','fo'].filter(k=>$(k).value).length;$('bldsum').textContent='빌드 구성으로 찾기: 문화·하위 문화·사회 특성·탈것·형태'+(n?` (${n}개 적용 중)`:'')}
 function dlcSum(){const n=OWN?OWN.size:DL.length;$('dlcsum').textContent=n==DL.length?'보유 DLC: 전부 보유':`보유 DLC: ${n}개 선택 (그 안에서 짤 수 있는 빌드만)`}
 $('dlcs').addEventListener('change',()=>{const c=[...$('dlcs').querySelectorAll('input:checked')].map(x=>x.value);OWN=c.length==DL.length?null:new Set(c);dlcSum();run()});
 $('grpx').addEventListener('click',()=>{G=-1;run()});
-const PRE={intro:{nd:1,ok:1,nm:1,rp:1,nw:1,so:'v'},coh:{ok:1,nm:1,rp:1,so:'s'},cav:{fm:'돌격·기병',ok:1,nm:1,rp:1,so:'v'},rng:{fm:'사수',ok:1,nm:1,rp:1,so:'v'},sum:{fg:'소환',ok:1,nm:1,rp:1,so:'v'},und:{fg:'언데드',ok:1,nm:1,rp:1,so:'v'},mono:{ok:1,nm:1,rp:1,so:'s',q:''},pvp:{pv:1,ok:1,rp:1,so:'v'},reset:{ok:1,nm:1,rp:1,so:'v'}};
+const PRE={intro:{nd:1,ok:1,nm:1,rp:1,nw:1,so:'v'},coh:{ok:1,nm:1,rp:1,so:'s'},cav:{fm:'돌격·기병',ok:1,nm:1,rp:1,so:'v'},rng:{fm:'사수',ok:1,nm:1,rp:1,so:'v'},sum:{fy:'소환',ok:1,nm:1,rp:1,so:'v'},und:{fg:'언데드',ok:1,nm:1,rp:1,so:'v'},mono:{ok:1,nm:1,rp:1,so:'s',q:''},pvp:{pv:1,ok:1,rp:1,so:'v'},reset:{ok:1,nm:1,rp:1,so:'v'}};
 $('pre').addEventListener('click',e=>{const k=e.target.dataset?.p;if(!k)return;const p=PRE[k];G=-1;MONO=k=='mono';
-  ['q','fa','ft','fx','fc','ff','fo','fg','fm','fk','fe','fu'].forEach(x=>$(x).value=p[x]||'');$('so').value=p.so;['ok','nm','nd','pv','rp','nw'].forEach(x=>$(x).checked=!!p[x]);run()});
-let RQ=0;const rerun=()=>{if(RQ)return;RQ=requestAnimationFrame(()=>{RQ=0;MONO=false;run()})};$('f').addEventListener('input',rerun);$('f').addEventListener('change',rerun);$('f').addEventListener('submit',e=>e.preventDefault());
+  TK.forEach(x=>$(x).value=p[x]||'');scOpts();$('so').value=p.so;['ok','nm','nd','pv','rp','nw'].forEach(x=>$(x).checked=!!p[x]);run()});
+let RQ=0;const rerun=()=>{if(RQ)return;RQ=requestAnimationFrame(()=>{RQ=0;MONO=false;run()})};$('f').addEventListener('input',rerun);$('f').addEventListener('change',rerun);$('fc').addEventListener('change',()=>scOpts());$('bldf').addEventListener('input',rerun);$('bldf').addEventListener('change',rerun);$('f').addEventListener('submit',e=>e.preventDefault());
 document.querySelector('.checks').addEventListener('change',run);
 $('prev').addEventListener('click',()=>{page--;draw();$('cnt').scrollIntoView()});
 $('next').addEventListener('click',()=>{page++;draw();$('cnt').scrollIntoView()});
